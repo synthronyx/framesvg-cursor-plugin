@@ -1,0 +1,10 @@
+{
+  "name": "framesvg",
+  "displayName": "Frame SVG",
+  "version": "1.0.0",
+  "description": "Render animated SMIL and CSS SVGs into MP4 or PNG video — up to 4K and 240 FPS — and check plans and credit usage from your agent.",
+  "author": { "name": "Imagnica", "email": "admin@imagnica.com" },
+  "license": "MIT",
+  "keywords": ["svg", "video", "animation", "smil", "css", "mp4", "rendering", "mcp"],
+  "logo": "assets/logo.svg"
+}
