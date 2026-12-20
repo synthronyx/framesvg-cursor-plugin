@@ -4,7 +4,7 @@ description: >-
   Author clean SMIL and CSS animated SVGs and render them to MP4 or PNG
   video with Frame SVG. Use when the user wants an animated SVG turned
   into a video, a looping animation clip, or asks about Frame SVG plans,
-  resolution, frame rate, or credit usage.
+  resolution, frame rate, or wallet balance.
 ---
 
 # Frame SVG — animated SVG to video
@@ -13,7 +13,7 @@ Use the Frame SVG MCP tools:
 
 - `render_svg` — render SVG markup to MP4 (default) or PNG frames.
 - `list_plans` — plans, prices, and limits.
-- `get_usage` — the signed-in account's plan, credit balance, and caps.
+- `get_usage` — the signed-in account's plan, wallet balance (₹/$), and caps.
 
 Call `get_usage` before choosing output settings so resolution and frame
 rate stay within the account's plan (Starter: up to 1920×1080; Growth:
@@ -94,11 +94,11 @@ Use a `<style>` block and animate by class or id:
 ## Choosing render parameters
 
 - `fps`: default 60, maximum 240. Frame rates above 60 are charged
-  proportionally (120 FPS = ×2 credits/sec, 240 FPS = ×4) — use 60
+  proportionally (120 FPS = ×2 price, 240 FPS = ×4) — use 60
   unless the motion is very fast.
 - `width`/`height`: pixels, within the plan cap from `get_usage`.
   Cost scales by resolution tier (720p ×1, 1080p ×3, 4K ×6) on top of
-  the per-second rate; failed renders are never charged.
+  the per-minute rate; failed renders are never charged.
 - Long renders (4K, high FPS, or long durations) are synchronous MCP
   calls with a 10-minute timeout. For longer jobs use the async REST
   API instead: `POST https://api.framesvg.dev/v1/render/jobs`, then
@@ -112,10 +112,10 @@ Use a `<style>` block and animate by class or id:
    Copy-paste patterns are in `references/recipes.md` (relative to this
    skill directory). When the SVG exists as a file, sanity-check it with
    `scripts/check-svg.mjs <file.svg>` before rendering.
-2. Check `get_usage` if unsure about plan caps or credit balance.
+2. Check `get_usage` if unsure about plan caps or wallet balance.
 3. Call `render_svg` with the SVG markup and explicit `duration`,
    `width`, `height`, and `fps`.
-4. Report the returned video and the credits charged.
+4. Report the returned video and the cost charged (from `cost_charged`).
 
 Try it free without an account in the playground at
 https://framesvg.dev (720p, up to 10 seconds).

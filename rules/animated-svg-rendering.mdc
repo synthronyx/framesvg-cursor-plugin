@@ -12,6 +12,6 @@ alwaysApply: false
 - Looping animations (`repeatCount="indefinite"`, CSS `infinite`)
   require an explicit render `duration`; aim for exact loop multiples.
 - MP4 output dimensions must be even numbers. Default to 60 FPS
-  (max 240; above 60 costs proportionally more credits).
+  (max 240; above 60 costs proportionally more).
 - Check the account's plan caps with `get_usage` before choosing
   resolution: Starter up to 1920×1080, Growth up to 3840×2160.
